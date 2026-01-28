@@ -1,0 +1,7 @@
+Flask          # Web framework used to create the web application
+#(frontend + backend integration)
+pandas         # Library for handling and processing datasets
+#(used to create and manage the sample rent data)
+scikit-learn   # Machine learning library used for training
+#and predicting rent prices using Linear Regression
+joblib         # Utility for saving and loading trained ML models efficiently

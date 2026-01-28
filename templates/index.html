@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PredictNest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Inline CSS styling for layout and design -->
+  <style>
+    /* General body styling */
+    body {
+      font-family: Arial, sans-serif;   /* Clean, readable font */
+      background: #f4f6f8;              /* Light gray background */
+      padding: 40px;                    /* Space around the page */
+      text-align: center;               /* Center align text and content */
+    }
+
+    /* Card container styling */
+    .card {
+      background: white;                              /* White background for contrast */
+      display: inline-block;                          /* Keep card centered inline */
+      padding: 24px;                                  /* Inner spacing */
+      border-radius: 8px;                             /* Rounded corners */
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);     /* Subtle drop shadow */
+    }
+
+    /* Input box styling */
+    input {
+      display: block;                /* Each input on a new line */
+      width: 260px;                  /* Fixed width for all inputs */
+      margin: 10px auto;             /* Center horizontally */
+      padding: 8px;                  /* Space inside input box */
+      border-radius: 4px;            /* Rounded corners */
+      border: 1px solid #ccc;        /* Light gray border */
+    }
+
+    /* Button styling */
+    button {
+      padding: 10px 18px;            /* Space inside button */
+      border: none;                  /* Remove default border */
+      border-radius: 6px;            /* Rounded corners */
+      background: #007BFF;           /* Blue background color */
+      color: white;                  /* White text */
+      cursor: pointer;               /* Pointer cursor on hover */
+    }
+
+    /* Result text styling */
+    .result {
+      margin-top: 16px;              /* Space above the result */
+      font-weight: 600;              /* Bold text */
+    }
+
+    /* Error message styling */
+    .error {
+      margin-top: 12px;              /* Space above the error */
+      color: #b00020;                /* Red color for errors */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Page Title -->
+  <h2>🏡 PredictNest - House Rent Prediction</h2>
+
+  <!-- Main Card Container -->
+  <div class="card">
+    <!-- Form for user input -->
+    <form action="/predict" method="post">
+      <!-- Input for property size -->
+      <input name="size" type="number" step="any" placeholder="Size (sqft)" required value="{{ size or '' }}">
+
+      <!-- Input for number of bedrooms -->
+      <input name="bedrooms" type="number" step="1" placeholder="Bedrooms" required value="{{ bedrooms or '' }}">
+
+      <!-- Input for distance from city -->
+      <input name="distance" type="number" step="any" placeholder="Distance to city (km)" required value="{{ distance or '' }}">
+
+      <!-- Submit button -->
+      <button type="submit">Predict Rent</button>
+    </form>
+
+    <!-- Display predicted rent result if available -->
+    {% if result %}
+      <div class="result">{{ result }}</div>
+    {% endif %}
+
+    <!-- Display error message if any invalid input -->
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
